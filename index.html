@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Walimatul Khitan - Haikal Kusuma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Background Titik-Titik Halus */
+        .bg-dots {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        /* Efek scroll timbul (Fade In Up) */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.215, 0.610, 0.355, 1), transform 1s cubic-bezier(0.215, 0.610, 0.355, 1);
+            will-change: opacity, transform;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animasi kilau mewah bergerak pada tombol */
+        @keyframes shimmer {
+            100% {
+                left: 125%;
+            }
+        }
+
+        .animate-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: skewX(-25deg);
+            animation: shimmer 2s infinite;
+        }
+
+        /* Animasi lentera berayun lembut */
+        @keyframes sway {
+
+            0%,
+            100% {
+                transform: rotate(-3deg);
+            }
+
+            50% {
+                transform: rotate(3deg);
+            }
+        }
+
+        .animate-sway {
+            transform-origin: top center;
+            animation: sway 3.5s ease-in-out infinite;
+        }
+
+        /* Efek Angin Kelopak Bunga & Konfeti */
+        @keyframes drift {
+            0% {
+                transform: translateY(-50px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(105vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .petal {
+            position: absolute;
+            pointer-events: none;
+            animation: drift 10s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-stone-100 text-stone-800 antialiased selection:bg-emerald-200">
+
+    <div id="overlay"
+        class="fixed inset-0 z-50 flex flex-col items-center justify-between bg-gradient-to-tr from-emerald-950 via-emerald-900 to-teal-900 text-white px-4 text-center transition-all duration-1000 py-16">
+
+        <div class="flex justify-between w-full max-w-sm px-8 pointer-events-none opacity-80">
+            <div class="animate-sway text-amber-300 text-4xl drop-shadow-[0_0_10px_rgba(234,179,8,0.5)]">✨🏮</div>
+            <div class="text-amber-400 text-4xl mt-2 animate-pulse">🌙</div>
+            <div class="animate-sway text-amber-300 text-4xl drop-shadow-[0_0_10px_rgba(234,179,8,0.5)]"
+                style="animation-delay: 0.5s">🏮✨</div>
+        </div>
+
+        <div class="max-w-md mx-auto my-auto relative px-4 z-10">
+            <div
+                class="w-24 h-24 bg-gradient-to-b from-amber-400 to-amber-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_0_25px_rgba(234,179,8,0.4)] border border-amber-300/50 animate-pulse">
+                <span class="text-5xl text-emerald-950">🕌</span>
+            </div>
+
+            <p class="text-xs font-bold tracking-[0.3em] uppercase text-amber-400 mb-3 drop-shadow">Walimatul Khitan</p>
+
+            <h1
+                class="text-4xl md:text-5xl font-extrabold mb-6 tracking-wide bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 bg-clip-text text-transparent drop-shadow-md">
+                Haikal Kusuma
+            </h1>
+
+            <div class="w-32 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mb-6"></div>
+
+            <p class="text-sm text-emerald-100 max-w-sm mb-10 font-light leading-relaxed">
+                Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di acara syukuran khitanan putra kami.
+            </p>
+
+            <button onclick="bukaUndangan()"
+                class="relative overflow-hidden bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-stone-950 font-bold px-10 py-4 rounded-full shadow-[0_10px_20px_rgba(0,0,0,0.3)] transform active:scale-95 transition-all cursor-pointer flex items-center gap-3 mx-auto tracking-wider uppercase text-xs animate-shimmer">
+                <span>📩 Buka Undangan</span>
+            </button>
+        </div>
+
+        <div
+            class="w-full max-w-xs h-12 border-t border-dashed border-amber-500/30 flex items-center justify-center pointer-events-none opacity-40 text-amber-400 text-xs tracking-widest uppercase">
+            ✦ BARAKALLAHU FIKUM ✦
+        </div>
+    </div>
+
+    <div id="main-content"
+        class="hidden min-h-screen w-full bg-gradient-to-r from-emerald-800 via-emerald-700 to-amber-700 bg-dots relative overflow-x-hidden">
+
+        <div
+            class="absolute left-[-8%] top-[15%] w-[38%] max-w-[450px] aspect-square pointer-events-none opacity-40 z-0">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#fbbf24" stroke-width="0.7">
+                <circle cx="50" cy="50" r="45" />
+                <circle cx="50" cy="50" r="38" />
+                <circle cx="50" cy="50" r="30" />
+                <path d="M50 5 L50 95 M5 50 L95 50 M18 18 L82 82 M18 82 L82 18" />
+            </svg>
+        </div>
+        <div
+            class="absolute right-[-8%] top-[25%] w-[38%] max-w-[450px] aspect-square pointer-events-none opacity-40 z-0">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#34d399" stroke-width="0.7">
+                <circle cx="50" cy="50" r="45" />
+                <circle cx="50" cy="50" r="35" />
+            </svg>
+        </div>
+
+        <div class="petal text-white drop-shadow-[0_4px_6px_rgba(0,0,0,0.4)] text-3xl"
+            style="left: 10%; animation-delay: 0s; animation-duration: 7s;">💮</div>
+        <div class="petal text-white drop-shadow-[0_4px_6px_rgba(0,0,0,0.4)] text-2xl"
+            style="left: 20%; animation-delay: 3s; animation-duration: 9s;">💮</div>
+        <div class="petal text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)] text-4xl"
+            style="left: 65%; animation-delay: 0.5s; animation-duration: 8s;">💮</div>
+        <div class="petal text-white drop-shadow-[0_4px_6px_rgba(0,0,0,0.4)] text-2xl"
+            style="left: 78%; animation-delay: 4.5s; animation-duration: 11s;">🌸</div>
+
+        <div
+            class="max-w-md mx-auto bg-emerald-800 min-h-screen relative z-10 shadow-[0_0_40px_rgba(0,0,0,0.6)] border-x border-emerald-700 pb-12">
+
+            <button onclick="toggleAudio()" id="audioBtn"
+                class="fixed bottom-5 right-5 z-40 bg-emerald-900 border border-emerald-600 text-white p-3 rounded-full shadow-xl hidden">
+                🎵
+            </button>
+
+            <section class="text-white text-center py-12 px-6 rounded-b-[40px] relative z-10">
+                <p class="text-xs tracking-widest uppercase text-amber-400 font-semibold mb-2">Undangan Digital</p>
+                <h2 class="text-xl font-bold mb-3">Walimatul Khitan</h2>
+                <div class="w-20 h-[3px] bg-amber-400 mx-auto rounded-full mb-4"></div>
+                <p class="arabic text-2xl text-amber-200 dir-rtl mb-2">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <p class="text-[11px] text-emerald-100 italic font-light">"Assalamu’alaikum Warahmatullahi Wabarakatuh"
+                </p>
+            </section>
+
+            <div class="relative z-10 w-full px-6">
+
+                <div class="text-center text-xs text-stone-600 leading-relaxed scroll-reveal mb-4">
+                    <p class="mb-4 font-light text-emerald-100/90 text-[11px]">
+                        Maha suci Allah yang telah menanamkan kasih sayang di antara hamba-hamba-Nya. Dengan memohon
+                        rahmat dan
+                        rida-Nya, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara syukuran
+                        khitanan putra kami:
+                    </p>
+
+                    <div
+                        class="bg-white rounded-2xl p-7 shadow-2xl relative overflow-hidden border border-amber-500/30">
+
+                        <div
+                            class="absolute inset-0 flex items-center justify-center opacity-[0.04] pointer-events-none">
+                            <svg class="w-11/12 aspect-square" viewBox="0 0 100 100" fill="currentColor">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" />
+                                <path
+                                    d="M50,0 C55,20 45,20 50,0 Z M50,100 C55,80 45,80 50,100 Z M0,50 C20,55 20,45 0,50 Z M100,50 C80,55 80,45 100,50 Z" />
+                                <path d="M50,50 M15,15 L85,85 M15,85 L85,15" stroke="currentColor" stroke-width="1" />
+                            </svg>
+                        </div>
+
+                        <div class="absolute top-1 left-1 w-12 h-12 opacity-85 pointer-events-none text-amber-500/80">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M 0,0 L 40,0 C 35,15 15,35 0,40 Z" fill="currentColor" fill-opacity="0.1" />
+                                <path d="M 12,0 C 12,12 0,12 0,12 M 22,0 C 22,22 0,22 0,22 M 32,0 C 32,32 0,32 0,32" />
+                                <circle cx="6" cy="6" r="2" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div
+                            class="absolute top-1 right-1 w-12 h-12 opacity-85 pointer-events-none text-amber-500/80 rotate-90">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M 0,0 L 40,0 C 35,15 15,35 0,40 Z" fill="currentColor" fill-opacity="0.1" />
+                                <path d="M 12,0 C 12,12 0,12 0,12 M 22,0 C 22,22 0,22 0,22 M 32,0 C 32,32 0,32 0,32" />
+                                <circle cx="6" cy="6" r="2" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div
+                            class="absolute bottom-1 left-1 w-12 h-12 opacity-85 pointer-events-none text-amber-500/80 -rotate-90">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M 0,0 L 40,0 C 35,15 15,35 0,40 Z" fill="currentColor" fill-opacity="0.1" />
+                                <path d="M 12,0 C 12,12 0,12 0,12 M 22,0 C 22,22 0,22 0,22 M 32,0 C 32,32 0,32 0,32" />
+                                <circle cx="6" cy="6" r="2" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div
+                            class="absolute bottom-1 right-1 w-12 h-12 opacity-85 pointer-events-none text-amber-500/80 rotate-180">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M 0,0 L 40,0 C 35,15 15,35 0,40 Z" fill="currentColor" fill-opacity="0.1" />
+                                <path d="M 12,0 C 12,12 0,12 0,12 M 22,0 C 22,22 0,22 0,22 M 32,0 C 32,32 0,32 0,32" />
+                                <circle cx="6" cy="6" r="2" fill="currentColor" />
+                            </svg>
+                        </div>
+
+                        <div class="absolute inset-2 border border-amber-500/20 rounded-xl pointer-events-none"></div>
+                        <div
+                            class="absolute inset-3 border border-dashed border-amber-500/10 rounded-lg pointer-events-none">
+                        </div>
+
+                        <div
+                            class="w-24 h-24 bg-emerald-50 border-4 border-amber-400 rounded-full mx-auto mb-3 shadow-md overflow-hidden flex items-center justify-center relative z-10">
+                            <img src="haikal.png" alt="Foto Haikal Kusuma" class="w-full h-full object-cover"
+                                onerror="this.style.display='none'; document.getElementById('placeholder-avatar').classList.remove('hidden');">
+                            <div id="placeholder-avatar" class="hidden text-emerald-700 text-2xl font-bold">H</div>
+                        </div>
+                        <h3 class="text-lg font-bold text-emerald-950 tracking-wide relative z-10">Haikal Kusuma</h3>
+                        <p class="text-[10px] text-stone-400 mt-1 relative z-10">Putra dari:</p>
+                        <p class="text-xs font-semibold text-stone-700 mb-2 relative z-10">Bapak Deni Kusuma & Ibu
+                            Atikah</p>
+                    </div>
+                </div>
+
+                <div class="w-full flex items-center justify-center my-6 relative min-h-[120px] scroll-reveal">
+                    <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent to-amber-400 opacity-60"></div>
+
+                    <div class="mx-4 w-28 h-28 flex items-center justify-center relative">
+                        <svg class="w-full h-full text-amber-400 animate-[spin_40s_linear_infinite]"
+                            viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.8">
+                            <circle cx="50" cy="50" r="45" />
+                            <circle cx="50" cy="50" r="38" />
+                            <circle cx="50" cy="50" r="28" />
+                            <path d="M50 0 L50 100 M0 50 L100 50 M14.6 14.6 L85.4 85.4 M14.6 85.4 L85.4 14.6"
+                                stroke-dasharray="2 1" />
+                            <path
+                                d="M50 6 C53 18 47 18 50 6 Z M50 94 C53 82 47 82 50 94 Z M6 50 C18 53 18 47 6 50 Z M94 50 C82 53 82 47 94 50 Z"
+                                fill="currentColor" fill-opacity="0.3" />
+                            <circle cx="50" cy="50" r="5" fill="currentColor" />
+                        </svg>
+                        <span class="absolute text-amber-200 text-lg font-bold">✦</span>
+                    </div>
+
+                    <div class="flex-1 h-[1px] bg-gradient-to-l from-transparent to-amber-400 opacity-60"></div>
+                </div>
+
+                <div class="scroll-reveal mb-4">
+
+                    <div
+                        class="bg-white rounded-2xl p-7 text-center shadow-2xl relative overflow-hidden border border-amber-500/30">
+
+                        <div
+                            class="absolute inset-0 flex items-center justify-center opacity-[0.04] pointer-events-none">
+                            <svg class="w-11/12 aspect-square" viewBox="0 0 100 100" fill="currentColor">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" />
+                                <path
+                                    d="M50,0 C55,20 45,20 50,0 Z M50,100 C55,80 45,80 50,100 Z M0,50 C20,55 20,45 0,50 Z M100,50 C80,55 80,45 100,50 Z" />
+                                <path d="M50,50 M15,15 L85,85 M15,85 L85,15" stroke="currentColor" stroke-width="1" />
+                            </svg>
+                        </div>
+
+                        <div class="absolute top-1 left-1 w-12 h-12 opacity-85 pointer-events-none text-amber-500/80">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M 0,0 L 40,0 C 35,15 15,35 0,40 Z" fill="currentColor" fill-opacity="0.1" />
+                                <path d="M 12,0 C 12,12 0,12 0,12 M 22,0 C 22,22 0,22 0,22 M 32,0 C 32,32 0,32 0,32" />
+                                <circle cx="6" cy="6" r="2" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div
+                            class="absolute top-1 right-1 w-12 h-12 opacity-85 pointer-events-none text-amber-500/80 rotate-90">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M 0,0 L 40,0 C 35,15 15,35 0,40 Z" fill="currentColor" fill-opacity="0.1" />
+                                <path d="M 12,0 C 12,12 0,12 0,12 M 22,0 C 22,22 0,22 0,22 M 32,0 C 32,32 0,32 0,32" />
+                                <circle cx="6" cy="6" r="2" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div
+                            class="absolute bottom-1 left-1 w-12 h-12 opacity-85 pointer-events-none text-amber-500/80 -rotate-90">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M 0,0 L 40,0 C 35,15 15,35 0,40 Z" fill="currentColor" fill-opacity="0.1" />
+                                <path d="M 12,0 C 12,12 0,12 0,12 M 22,0 C 22,22 0,22 0,22 M 32,0 C 32,32 0,32 0,32" />
+                                <circle cx="6" cy="6" r="2" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div
+                            class="absolute bottom-1 right-1 w-12 h-12 opacity-85 pointer-events-none text-amber-500/80 rotate-180">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M 0,0 L 40,0 C 35,15 15,35 0,40 Z" fill="currentColor" fill-opacity="0.1" />
+                                <path d="M 12,0 C 12,12 0,12 0,12 M 22,0 C 22,22 0,22 0,22 M 32,0 C 32,32 0,32 0,32" />
+                                <circle cx="6" cy="6" r="2" fill="currentColor" />
+                            </svg>
+                        </div>
+
+                        <div class="absolute inset-2 border border-amber-500/20 rounded-xl pointer-events-none"></div>
+                        <div
+                            class="absolute inset-3 border border-dashed border-amber-500/10 rounded-lg pointer-events-none">
+                        </div>
+
+                        <div class="text-amber-500 text-2xl mb-1 relative z-10">🗓️</div>
+                        <h4 class="font-bold text-emerald-950 text-base mb-4 tracking-wide relative z-10">Pelaksanaan
+                            Acara</h4>
+
+                        <div class="mb-3 relative z-10">
+                            <p class="text-[10px] text-stone-400 uppercase tracking-wider font-medium">Hari & Tanggal
+                            </p>
+                            <p class="font-bold text-stone-800 text-sm">Sabtu, 27 Juni 2026</p>
+                        </div>
+
+                        <div class="mb-3 relative z-10">
+                            <p class="text-[10px] text-stone-400 uppercase tracking-wider font-medium">Waktu</p>
+                            <p class="font-bold text-stone-800 text-sm">09:00 WIB - s.d. Selesai</p>
+                        </div>
+
+                        <div class="mb-5 relative z-10">
+                            <p class="text-[10px] text-stone-400 uppercase tracking-wider font-medium">Tempat / Lokasi
+                            </p>
+                            <p class="font-bold text-stone-800 text-xs">Kp. Serpong RT1/RW2</p>
+                        </div>
+
+                        <a href="https://maps.google.com" target="_blank"
+                            class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold px-5 py-2.5 rounded-xl transition-all shadow transform active:scale-95 relative z-20">
+                            📍 Buka Google Maps
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <section class="p-6 text-center text-xs text-emerald-100/90 scroll-reveal relative z-10">
+                <p class="mb-4 font-light text-[11px] mt-4">
+                    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan
+                    berikan doa restu untuk putra kami.
+                </p>
+                <p class="font-semibold text-amber-300">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+
+                <div class="mt-6 text-[10px] text-emerald-200/70">
+                    <p>Kami yang berbahagia,</p>
+                    <p class="font-bold text-white mt-1 text-xs">Keluarga Bpk. Deni Kusuma & Ibu Atikah</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <audio id="backsound" loop>
+        <source src="Assalamu_Alaika_ar.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        const overlay = document.getElementById('overlay');
+        const mainContent = document.getElementById('main-content');
+        const backsound = document.getElementById('backsound');
+        const audioBtn = document.getElementById('audioBtn');
+
+        function bukaUndangan() {
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            mainContent.classList.remove('hidden');
+            audioBtn.classList.remove('hidden');
+
+            setTimeout(() => {
+                initScrollReveal();
+            }, 100);
+
+            backsound.play().catch(error => {
+                console.log("Autoplay audio tertahan browser.");
+            });
+        }
+
+        function toggleAudio() {
+            if (backsound.paused) {
+                backsound.play();
+                audioBtn.innerHTML = "🎵";
+            } else {
+                backsound.pause();
+                audioBtn.innerHTML = "🔇";
+            }
+        }
+
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.scroll-reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                observer.observe(reveal);
+            });
+        }
+    </script>
+</body>
+
+</html
